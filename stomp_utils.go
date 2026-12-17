@@ -69,7 +69,7 @@ func connect(ctx context.Context, config Config) (*stomp.Conn, error) {
 		InsecureSkipVerify: config.TLS.InsecureSkipVerify, // #nosec G402
 	}
 
-	netConn, err := tls.Dial("tcp", config.URL, tlsConfig)
+	netConn, err := (&tls.Dialer{Config: tlsConfig}).DialContext(ctx, "tcp", config.URL)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect to ActiveMQ using tls: %w", err)
 	}
