@@ -33,6 +33,7 @@ pipelines:
     connectors:
       - id: example
         plugin: "activemq"
+        type: source
         settings:
           # The name of the STOMP destination.
           # Type: string
@@ -149,6 +150,7 @@ pipelines:
     connectors:
       - id: example
         plugin: "activemq"
+        type: destination
         settings:
           # The name of the STOMP destination.
           # Type: string
